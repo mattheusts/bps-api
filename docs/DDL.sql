@@ -1,20 +1,3 @@
--- =====================================================================
--- Banco de Preços em Saúde (BPS) - DDL (MySQL 8.0.16+)
--- Esquema: bps_medicamentos
---
--- Gerado a partir do modelo relacional (mdr_pdm, MySQL Workbench), com
--- os nomes de restrição do dicionário de dados. Depois deste script,
--- rode o DML.sql para a carga de exemplo.
---
--- Diferenças em relação ao dicionário de dados:
---   * medicamento.ds_item: VARCHAR(600) em vez de 450, porque o CSV
---     do BPS 2026 tem descrições com até 540 caracteres.
---   * pdm.no_classe: VARCHAR(100) em vez de 60, porque o CSV tem nomes
---     de classe com até 80 caracteres.
---   * Restrições CHECK (ck_*) e índices de consulta (ix_*), que não
---     aparecem no dicionário.
--- =====================================================================
-
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';

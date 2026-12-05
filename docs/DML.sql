@@ -1,32 +1,3 @@
--- =====================================================================
--- Banco de Preços em Saúde (BPS) - DML de carga (MySQL 8.0.16+)
--- Esquema: bps_medicamentos. Rodar depois do DDL.sql.
---
--- Amostra de até 100 registros por tabela, extraída do CSV do BPS 2026:
---   * item_compra: 60 compras de 4 medicamentos comprados em COMPRIMIDO
---     (CATMAT 267632, 267140, 267691, 268856; 15 de cada, para os dashboards de
---     preço de referência e sobrepreço terem amostra) + 40 compras variadas.
---     Itens atípicos (preço > 100x a mediana do grupo) ficaram de fora.
---   * As demais tabelas trazem só os registros usados por esses itens.
---   * estado traz as 27 UFs.
---   * usuario traz 100 usuários fictícios (5 ADMIN, 45 OPERADOR, 50 CONSULTA;
---     5 inativos). Senha de todos: Bps@2026 (hash scrypt).
---   * Os ids foram renumerados de 1 a n em cada tabela.
---
--- Registros por tabela:
---   estado            27
---   municipio         47
---   instituicao       49
---   usuario          100
---   fabricante        38
---   fornecedor        63
---   pdm               44
---   medicamento       44
---   processo_compra   73
---   item_compra      100
---   total            585
--- =====================================================================
-
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
